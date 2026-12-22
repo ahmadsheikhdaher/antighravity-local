@@ -1,6 +1,8 @@
-# Antighravity v1.0.0 for Windows
+# Antigravity MCP for ChatGPT Work & Codex
 
-**Work/Codex on the same Windows laptop → Antigravity** through local MCP over stdio. Independent project. No affiliation with Google or OpenAI.
+Connect ChatGPT Work or Codex to Google Antigravity on your own computer. Use the MCP to open Antigravity, submit coding tasks, follow progress, and review changes without copying prompts between apps. This is an independent project; it is not affiliated with Google or OpenAI.
+
+**Version 1:** runs locally on Windows. Standard ChatGPT chats and the mobile app are not supported in this release.
 
 ## Download and install
 
