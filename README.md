@@ -4,26 +4,22 @@
 
 ## Download and install
 
-1. In GitHub Releases, open **v1.0.0** and download **Antighravity-v1.0.0-Windows.zip** and **SHA256SUMS.txt** under Assets. The automatic source archive has a different layout.
-2. Run the following in PowerShell in your downloads directory and compare the ZIP hash with the first line. Stop on mismatch. Other checksums refer to files inside the extracted directory.
+**[Download for Windows](https://github.com/ahmadsheikhdaher/antighravity-local/releases/download/v1.0.0/Antighravity-v1.0.0-Windows.zip)** · [Version 1 release notes](https://github.com/ahmadsheikhdaher/antighravity-local/releases/tag/v1.0.0) · [SHA-256 checksums](https://github.com/ahmadsheikhdaher/antighravity-local/releases/download/v1.0.0/SHA256SUMS.txt)
+
+1. Install **Node.js 24+**, the **Codex CLI** and **Antigravity** on Windows. Confirm `node --version` and `codex --version` work in PowerShell. Sign in to Antigravity for live tasks.
+2. Download the Windows ZIP above and choose **Extract All**. Keep the extracted folder in a stable user-writable location, outside your projects. Do not use GitHub’s automatic source archive for this setup.
+3. Open the extracted folder and double-click **`Setup.cmd`** as your normal Windows user. No admin access, automatic downloads, public server, or API key is needed for the setup and read-only smoke check.
+4. Fully close and reopen Work/Codex. Verify the registration with `codex mcp get antighravity-local-mvp`. See [all 42 tools and examples](TOOLS.md).
+5. To uninstall, run **`Remove.cmd`** from the same folder. It removes only the registration for this copy and leaves project files and backups alone.
+
+The bridge uses a Work/Codex environment that loads local MCP servers. It expects the standard Windows Antigravity desktop and CLI installation paths. An existing MCP entry with the same name blocks setup. If you use `CODEX_HOME`, set an absolute path and run setup and removal from the same terminal. Live model generation can use your provider quota or incur costs.
+
+To verify your download in PowerShell, compare the ZIP’s hash with the first line of the checksum file:
 
 ~~~powershell
 Get-FileHash .\Antighravity-v1.0.0-Windows.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ~~~
-
-3. Install prerequisites separately from trusted sources.
-
-## Requirements
-
-- Windows, Node.js 24 with node:sqlite, and the Codex CLI on PATH. Use a Work/Codex environment that loads local Codex MCP servers.
-- For live use, install and sign in to Antigravity separately. The bridge expects the desktop executable under %LOCALAPPDATA%\Programs\antigravity\Antigravity.exe and the CLI under %LOCALAPPDATA%\agy\bin\agy.exe, using the standard Windows profile layout.
-- No npm install or model key is needed for the offline smoke check. Model generation can consume provider quota or incur costs. Check account billing before requesting it.
-
-
-4. Confirm `node --version` and `codex --version` work. Use codex.exe or the standard global npm package on PATH. Choose **Extract All** to a permanent user-writable folder outside projects. Open the extracted Antighravity-v1.0.0 directory. Review the scripts before running.
-5. Run **Setup.cmd** as your normal user. It adds antighravity-local-mvp to the current Codex profile. No administrator access or automated downloads. An existing name blocks registration. Avoid concurrent config edits. If using CODEX_HOME, set an absolute path and run both scripts from the same terminal.
-6. Fully reopen Work/Codex. Verify with `codex mcp get antighravity-local-mvp`. See [TOOLS.md](TOOLS.md) for all 42 tools.
 
 ## First read without model generation
 
@@ -56,6 +52,12 @@ Run Dashboard.cmd from this folder for the local browser dashboard. It refreshes
 ## Removal
 
 Stop the dashboard and finish active tasks. Run **Remove.cmd** from the same extracted directory using the same profile and Node executable before moving the folder. Removal checks the command and arguments. If they differ, inspect the registration first. Restart Work/Codex. User data, projects and backups remain. Review those separately before removing anything manually.
+
+## Practical example: a local counter
+
+![Diagram of a verified local test from Codex through Antigravity to a working browser counter](docs/verified-local-counter.svg)
+
+In a real test of the earlier local build, Codex sent a request through the MCP bridge. Antigravity created a one-file counter, then added Reset and resumed the original conversation to update the title. In the browser, Increase moved the counter from 0 to 1, and Reset moved it back to 0. This illustration documents that test; the public package’s checks are described below.
 
 ## Verification and release status
 
