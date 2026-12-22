@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antighravity | Local activity</title>
+<style>body{font:16px/1.6 system-ui;background:#101820;color:#eef5ff;max-width:920px;margin:5vh auto;padding:1rem}section{background:#192838;padding:1rem 2rem;margin:1rem 0;border-radius:12px}h2{color:#85e4d1}button{padding:.6rem 1rem;border-radius:8px}li{overflow-wrap:anywhere}</style>
+<h1>Local activity</h1><p>Saved records only. Check live jobs in Work/Codex.</p>
+<button id="reload">Refresh</button> <span id="status" role="status"></span><main></main>
+<script>
+'use strict'
+const key=location.hash.slice(1), statusLine=document.querySelector('#status'),main=document.querySelector('main')
+history.replaceState(null,'','/')
+function group(title,rows,format){
+ const section=document.createElement('section'),heading=document.createElement('h2'),list=document.createElement('ul')
+ heading.textContent=title+' ('+rows.length+')'
+ for(const row of rows){const li=document.createElement('li');li.textContent=format(row);list.append(li)}
+ section.append(heading,list);main.append(section)
+}
+async function refresh(){
+ try{
+  const res=await fetch('/state',{headers:{Authorization:'Bearer '+key},redirect:'error'})
+  if(!res.ok)throw Error()
+  const s=await res.json()
+  main.replaceChildren()
+  group('Recent jobs',s.tasks,t=>[t.name,t.status,t.alert,t.time].filter(Boolean).join(' | '))
+  group('Plans',s.plans,t=>t.name+' | '+t.label)
+  group('Saved projects',s.projects,t=>t.alias+' | '+t.name)
+  group('Backups',s.backups,t=>t.name+' | '+t.files+' files | '+t.time)
+  statusLine.textContent='Updated '+new Date(s.at).toLocaleTimeString()
+ }catch{statusLine.textContent='Disconnected. Reopen Dashboard.cmd.'}
+}
+document.querySelector('#reload').onclick=refresh
+refresh();setInterval(refresh,15000)
+</script></html>
