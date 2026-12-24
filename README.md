@@ -1,68 +1,103 @@
+<div dir="rtl">
+
 # Antigravity MCP for ChatGPT Work & Codex
 
-Connect ChatGPT Work or Codex to Google Antigravity on your own computer. Use the MCP to open Antigravity, submit coding tasks, follow progress, and review changes without copying prompts between apps. This is an independent project; it is not affiliated with Google or OpenAI.
+جسر محلي يربط ChatGPT Work أو Codex بتطبيق Google Antigravity، لتتمكن من إرسال مهام البرمجة ومتابعة نتائجها ومراجعة التعديلات دون نسخ الطلبات بين التطبيقين.
 
-**Version 1:** runs locally on Windows. Standard ChatGPT chats and the mobile app are not supported in this release.
+**[تنزيل نسخة Windows](https://github.com/ahmadsheikhdaher/antighravity-local/releases/download/v1.0.0/Antighravity-v1.0.0-Windows.zip)** · [ملاحظات الإصدار الأول](https://github.com/ahmadsheikhdaher/antighravity-local/releases/tag/v1.0.0) · [بصمات SHA-256](https://github.com/ahmadsheikhdaher/antighravity-local/releases/download/v1.0.0/SHA256SUMS.txt)
 
-## Download and install
+**الإصدار العام v1.0.0:** يعمل محلياً على Windows فقط، ويقدم 42 أداة MCP. لا يدعم المحادثات العادية في ChatGPT أو تطبيق الهاتف في هذا الإصدار. مشروع مستقل، غير تابع رسمياً لـGoogle أو OpenAI.
 
-**[Download for Windows](https://github.com/ahmadsheikhdaher/antighravity-local/releases/download/v1.0.0/Antighravity-v1.0.0-Windows.zip)** · [Version 1 release notes](https://github.com/ahmadsheikhdaher/antighravity-local/releases/tag/v1.0.0) · [SHA-256 checksums](https://github.com/ahmadsheikhdaher/antighravity-local/releases/download/v1.0.0/SHA256SUMS.txt)
+**المحتويات:** [المزايا](#المزايا) · [التثبيت](#التثبيت) · [أول استخدام](#أول-استخدام) · [مثال عملي](#مثال-عملي) · [حدود الوصول للمشاريع](#حدود-الوصول-للمشاريع) · [لوحة المتابعة](#لوحة-المتابعة) · [الإزالة](#الإزالة) · [التحقق وحدود الإصدار](#التحقق-وحدود-الإصدار)
 
-1. Install **Node.js 24+**, the **Codex CLI** and **Antigravity** on Windows. Confirm `node --version` and `codex --version` work in PowerShell. Sign in to Antigravity for live tasks.
-2. Download the Windows ZIP above and choose **Extract All**. Keep the extracted folder in a stable user-writable location, outside your projects. Do not use GitHub’s automatic source archive for this setup.
-3. Open the extracted folder and double-click **`Setup.cmd`** as your normal Windows user. No admin access, automatic downloads, public server, or API key is needed for the setup and read-only smoke check.
-4. Fully close and reopen Work/Codex. Verify the registration with `codex mcp get antighravity-local-mvp`. See [all 42 tools and examples](TOOLS.md).
-5. To uninstall, run **`Remove.cmd`** from the same folder. It removes only the registration for this copy and leaves project files and backups alone.
+## المزايا
 
-The bridge uses a Work/Codex environment that loads local MCP servers. It expects the standard Windows Antigravity desktop and CLI installation paths. An existing MCP entry with the same name blocks setup. If you use `CODEX_HOME`, set an absolute path and run setup and removal from the same terminal. Live model generation can use your provider quota or incur costs.
+| المجال | الاستخدام |
+| --- | --- |
+| المشاريع | اكتشاف المشاريع وإنشاء مجلدات ضمن الجذور المسموحة والتحقق من المسار |
+| المهام | إرسال مهام البرمجة، متابعة الحالة وإيقاف المهام |
+| المحادثات | قراءة الردود المحفوظة واستئناف محادثة ضمن سياقها |
+| الملفات | مراجعة الملفات والتغييرات والنسخ الاحتياطية والاستعادة |
+| المتابعة | لوحة متابعة محلية عبر المتصفح |
 
-To verify your download in PowerShell, compare the ZIP’s hash with the first line of the checksum file:
+للاطلاع على جميع أدوات MCP وأمثلة الاستدعاء، راجع [دليل الأدوات الـ42](TOOLS.md).
+
+## التثبيت
+
+1. ثبّت **Node.js 24+** و**Codex CLI** و**Antigravity** على Windows. تأكد من عمل الأمرين `node --version` و`codex --version` في PowerShell. سجّل الدخول إلى Antigravity لتنفيذ المهام الفعلية.
+2. نزّل ملف ZIP من رابط التنزيل أعلاه، ثم فك ضغطه في مجلد ثابت قابل للكتابة من حسابك، خارج مجلدات المشاريع. لا تستخدم أرشيف الشيفرة التلقائي من GitHub لهذا الإعداد.
+3. انقر نقراً مزدوجاً على `Setup.cmd` بحساب Windows العادي. لا حاجة لصلاحيات مدير أو تنزيل تلقائي أو خادم عام أو مفتاح API للإعداد وفحص القراءة.
+4. أغلق Work/Codex بالكامل وأعد فتحه. تحقق من التسجيل باستخدام `codex mcp get antighravity-local-mvp`.
+5. لإلغاء التثبيت، شغّل `Remove.cmd` من المجلد نفسه؛ يزيل التسجيل الخاص بهذه النسخة ويترك المشاريع والنسخ الاحتياطية.
+
+يتطلب الجسر بيئة Work/Codex تدعم خوادم MCP المحلية، ويتوقع مسارات تثبيت Antigravity المعتادة على Windows. يمنع وجود تسجيل MCP بالاسم نفسه الإعداد. إذا كنت تستخدم `CODEX_HOME`، عيّن مساراً مطلقاً وشغّل الإعداد والإزالة من نافذة الأوامر نفسها. تشغيل نماذج الذكاء الاصطناعي فعلياً قد يستهلك حصتك أو يترتب عليه تكلفة.
+
+</div>
+
+للتحقق من ملف التنزيل، قارن بصمة ZIP مع السطر الأول من ملف البصمات في PowerShell:
 
 ~~~powershell
 Get-FileHash .\Antighravity-v1.0.0-Windows.zip -Algorithm SHA256
 Get-Content .\SHA256SUMS.txt
 ~~~
 
-## First read without model generation
+## أول استخدام
 
-From the extracted folder, run in PowerShell. This calls the local server without a conversation or model request.
+من المجلد الذي فككت ضغطه، شغّل أمر القراءة المحلي التالي في PowerShell. لا يفتح محادثة ولا يستدعي نموذجاً:
 
 ```powershell
 '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_projects","arguments":{}}}' | node --no-warnings .\bridge.cjs
 ```
 
+القائمة الفارغة طبيعية عند أول تشغيل. استخدم `create_project` باسم بسيط مثل Counter، ثم المسار المطلق الذي تعيده الأداة. أداة `open_folder` تتحقق من المجلد فقط، وقد يلزم فتحه يدوياً في Antigravity. أداة `send_prompt` قد تبدأ محادثة جديدة؛ للاستئناف استخدم `resume_chat` مع المجلد الأصلي ومعرف المحادثة UUID من مهمة حديثة سجلها الجسر العام.
 
-An empty list is normal. Use create_project with a simple name such as Counter. Use the returned absolute folder path. open_folder validates only. The project may need to be opened manually in Antigravity. send_prompt may start a new conversation. Use resume_chat with the original folder and a conversation UUID from a recent public bridge job for continuity. For editing request backup="yes". Set a unique requestId per task and reuse it only for identical retries. Agent work can consume quota, incur charges and change files. Selective backups may include sensitive files and do not replace independent copies.
+عند طلب تعديل الملفات استخدم `backup="yes"`. عيّن `requestId` مميزاً لكل مهمة وأعد استخدامه فقط عند إعادة المحاولة بنفس الطلب. قد يغيّر الوكيل ملفاتك ويستهلك الحصة أو يسبب تكلفة. يمكن أن تتضمن النسخ الاحتياطية الانتقائية ملفات حساسة ولا تغني عن النسخ الاحتياطية المستقلة.
 
-## Local project boundaries
+## مثال عملي
 
-Default project root: `%USERPROFILE%\AppData\Local\AntighravityPublicV1\projects`. Keep the parent directory private. It also holds public bridge settings, SQLite records and backups. No desktop chat database is imported. Discovery searches recent public bridge jobs and saved aliases. list_projects lists immediate child folders of the default root. list_chats returns public job conversation identifiers. read_chat returns replies captured by this process only.
+![مخطط اختبار محلي سابق يوضح تدفق العمل بين Codex وAntigravity](docs/verified-local-counter.svg)
 
-To opt into another root, manually create `%USERPROFILE%\AppData\Local\AntighravityPublicV1\roots.json` in UTF-8, creating the parent if needed. Supply an array of existing absolute paths to dedicated local project directories. Example:
+في اختبار فعلي للنسخة المحلية السابقة، أرسل Codex مهمة عبر MCP لإنشاء عدّاد في ملف واحد. أضاف Antigravity زر إعادة الضبط واستأنف المحادثة لتحديث العنوان. في المتصفح ارتفع العدّاد من 0 إلى 1، ثم عاد إلى 0 بالضغط على Reset. الرسم يوضح ذلك الاختبار السابق، وليس لقطة شاشة أو اختبار قبول للإصدار العام.
+
+## حدود الوصول للمشاريع
+
+الجذر الافتراضي للمشاريع:
+
+`%USERPROFILE%\AppData\Local\AntighravityPublicV1\projects`
+
+احتفظ بالمجلد الأب خاصاً؛ يحتوي أيضاً على إعدادات الجسر وسجلات SQLite والنسخ الاحتياطية. لا تُستورد قاعدة بيانات محادثات التطبيق المكتبي. يبحث الاكتشاف في مهام الجسر العام الحديثة والأسماء البديلة المحفوظة. تعرض `list_projects` المجلدات المباشرة ضمن الجذر الافتراضي، وتعيد `list_chats` معرّفات محادثات المهام العامة، بينما تعرض `read_chat` الردود التي التقطتها هذه العملية فقط.
+
+للسماح اختيارياً بجذر آخر، أنشئ يدوياً ملف UTF-8 في المسار:
+
+`%USERPROFILE%\AppData\Local\AntighravityPublicV1\roots.json`
+
+أنشئ المجلد الأب إذا لزم، واكتب مصفوفة من المسارات المطلقة الموجودة لمجلدات مخصصة للمشاريع، مثال:
 
 ~~~json
 ["D:\\DemoProjects"]
 ~~~
 
-Use local fixed drives. Avoid network mappings, system folders, profile folders and sensitive directories. Canonical path checks reject drive roots, junctions and symbolic links in selected paths. Invalid roots can block startup. Remove an entry or use [] to revoke all extras. Restart Work/Codex and the dashboard after changes. Use project subfolders so recovery can create a sibling within scope. Protect the configuration and paths from untrusted writes. The folder policy does not sandbox the agent, its commands, nested links or concurrent filesystem changes.
+استخدم أقراصاً محلية ثابتة، وتجنب الأقراص الشبكية ومجلدات النظام والملف الشخصي والمجلدات الحساسة. يرفض التحقق من المسارات جذور الأقراص والوصلات junctions والروابط الرمزية في المسارات المختارة. قد تمنع الجذور غير الصالحة التشغيل. أزل أحد المسارات أو اكتب `[]` لإلغاء السماح بكل الجذور الإضافية، ثم أعد تشغيل Work/Codex واللوحة. استخدم مجلدات فرعية للمشاريع لتتمكن الاستعادة من إنشاء مجلد شقيق ضمن النطاق. احمِ الإعدادات والمسارات من الكتابة غير الموثوقة. سياسة المجلدات لا تعزل الوكيل أو أوامره أو الروابط المتداخلة أو تغييرات الملفات المتزامنة.
 
-## Local dashboard
+## لوحة المتابعة
 
-Run Dashboard.cmd from this folder for the local browser dashboard. It refreshes saved records every 15 seconds on an ephemeral 127.0.0.1 port. Keep the URL private. Close the terminal with Ctrl+C to stop it. Reopen the launcher if the page loses authorization. Saved status does not prove a live process.
+شغّل `Dashboard.cmd` من مجلد الحزمة. تحدّث اللوحة السجلات المحفوظة كل 15 ثانية عبر منفذ مؤقت على `127.0.0.1`. احتفظ بالرابط خاصاً. أغلق نافذة الأوامر باستخدام `Ctrl+C` لإيقافها، وأعد فتح المشغّل إذا فقدت الصفحة صلاحية الوصول. الحالة المحفوظة لا تثبت أن العملية لا تزال تعمل.
 
+## الإزالة
 
-## Removal
+أوقف اللوحة وأنهِ المهام النشطة. شغّل `Remove.cmd` من المجلد المستخرج نفسه، بنفس حساب المستخدم وملف Node التنفيذي، قبل نقل المجلد. تتحقق الإزالة من الأمر ومعاملاته؛ إذا اختلفت، افحص التسجيل أولاً. أعد تشغيل Work/Codex. تبقى بيانات المستخدم والمشاريع والنسخ الاحتياطية؛ راجعها منفصلة قبل حذفها يدوياً.
 
-Stop the dashboard and finish active tasks. Run **Remove.cmd** from the same extracted directory using the same profile and Node executable before moving the folder. Removal checks the command and arguments. If they differ, inspect the registration first. Restart Work/Codex. User data, projects and backups remain. Review those separately before removing anything manually.
+## التحقق وحدود الإصدار
 
-## Practical example: a local counter
+اختُبر فك ضغط الحزمة العامة وإعدادها على Windows مع Node 24.22.3 و`CODEX_HOME` معزول على الجهاز نفسه. شمل الفحص:
 
-![Diagram of a verified local test from Codex through Antigravity to a working browser counter](docs/verified-local-counter.svg)
+- الإعداد والإزالة ورفض التسجيل المكرر أو غير التابع للحزمة، والحفاظ على تسجيل آخر.
+- حدود المجلدات الاصطناعية والسماح بجذر إضافي وإلغاء السماح، واللقطات والنسخ الاحتياطية والاستعادة المنفصلة.
+- تسجيل MCP وقراءة الإعدادات وعمليات stdio initialize/ping/list وقائمة مشاريع فارغة، وعدم وجود موارد واجهة عميل.
+- ضوابط وصول HTTP للوحة وإزالتها. لم تظهر مقابض TCP/UDP للجسر أثناء أخذ العينات، وكانت اللوحة تستمع على IPv4 loopback فقط. هذا ليس تدقيقاً للشبكة على مستوى النظام كله.
 
-In a real test of the earlier local build, Codex sent a request through the MCP bridge. Antigravity created a one-file counter, then added Reset and resumed the original conversation to update the title. In the browser, Increase moved the counter from 0 to 1, and Reset moved it back to 0. This illustration documents that test; the public package’s checks are described below.
+لم تُنفّذ على هذه الحزمة العامة طلبات لنماذج الذكاء الاصطناعي أو مشاريع فعلية أو إعادة تحميل تفاعلية للعميل أو أتمتة التطبيق المكتبي أو عرض فعلي بالمتصفح أو تعديلات مباشرة أو اختبارات نموذج شاملة من البداية للنهاية. لا تعتبر الاختبارات السابقة للنسخة الخاصة إثباتاً لقبول النسخة العامة. راجع [THIRD_PARTY.md](THIRD_PARTY.md) قبل التوزيع.
 
-## Verification and release status
+---
 
-Clean ZIP extraction and Windows profile-directory smoke test with Node 24.22.3 and an isolated CODEX_HOME on the same host. Verified setup, removal, duplicate and foreign registration refusal, preservation of another entry, synthetic folder boundaries, opt-in and revocation, snapshot, backup, separate restore, registration, configuration readback, stdio initialize/ping/list, empty list_projects, absence of UI resources, dashboard HTTP access controls and removal. Sampled Node TCP/UDP handles during the test. The bridge had none and the dashboard listened on IPv4 loopback only. This was not an OS-wide network audit.
-
-No model requests, real projects, interactive client reload, desktop automation, browser rendering, live edits or end-to-end model checks were performed on this staged build. Earlier private tests are not public-build acceptance evidence. See THIRD_PARTY.md before distribution.
+**English summary:** An independent Windows-only local MCP bridge for ChatGPT Work and Codex to Google Antigravity. Version 1 includes 42 documented tools, installation/removal scripts, local project boundaries, and a dashboard. Setup and read-only smoke checks were verified; live end-to-end model tasks were tested on an earlier private build, not the public package. Standard ChatGPT chats and mobile are not supported.
